@@ -9,6 +9,7 @@
         DataFolder = "/data/navidrome";
         ScanSchedule = "@every 1h";
         ListenBrainz.Enabled = true;
+        AutoImportPlaylists = false;
       };
     };
     systemd.services.navidrome = {
