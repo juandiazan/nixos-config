@@ -58,7 +58,7 @@
         ++ smartGaps "f[1]"
         ++ [
           {
-            # Ignore maximize requests from all apps. You'll probably like this.
+            # ignore maximize requests
             name = "suppress-maximize-events";
             match = {class = ".*";};
 
@@ -77,6 +77,13 @@
             };
 
             no_focus = true;
+          }
+          {
+            # keep kitty translucent but without blur
+            name = "kitty-no-blur";
+            match = {class = "^kitty$";};
+
+            no_blur = true;
           }
           {
             name = "move-hyprland-run";
