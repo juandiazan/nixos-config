@@ -1,6 +1,5 @@
 {
   flake.modules.homeManager.shell.home.shellAliases = {
-    cls = "clear";
     lg = "lazygit";
     rip = "abcde";
     v = "nvim";
@@ -25,7 +24,5 @@
     "ls-status" = "~/nixos-config/scripts/network/localsend-toggle.sh status";
     "ls-on" = "~/nixos-config/scripts/network/localsend-toggle.sh on";
     "ls-off" = "~/nixos-config/scripts/network/localsend-toggle.sh off";
-
-    ".." = "cd ..";
   };
 }
