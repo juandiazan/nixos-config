@@ -9,11 +9,12 @@
       gl = "git pull";
 
       # nix-related
-      nrs = "nixos-rebuild switch --sudo -L --flake ~/nixos-config"; # with sudo flag only activation runs as sudo
-      nfu = "nix flake update --flake ~/nixos-config"; # update the inputs of the current flake
-      nrsr = "sudo nixos-rebuild switch --rollback"; # rollback
-      nfl = "nix flake lock";
       nfc = "nix flake check"; # checking a config before building/rebuilding
+      nhs = "nh os switch"; # replaces nixos-rebuild switch --flake <path>
+      nhsu = "nh os switch --update"; # replaces 'nix flake update --flake <path>' and also rebuilds
+      nhsr = "nh os rollback"; # replaces nixos-rebuild switch --rollback
+      nfl = "nix flake lock";
+      nhssv = "nh os switch --hostname nixos-server --build-host juani@nixos-server --target-host juani@nixos-server --ask"; # rebuilds on the server
     };
   };
 }

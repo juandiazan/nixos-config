@@ -7,10 +7,14 @@
         experimental-features = ["nix-command" "flakes"];
         auto-optimise-store = true;
       };
-      gc = {
-        automatic = true;
-        dates = "weekly";
-        options = "--delete-older-than 14d";
+    };
+
+    programs.nh = {
+      enable = true;
+      flake = "/home/juani/nixos-config";
+      clean = {
+        enable = true;
+        extraArgs = "--keep-since 14d --keep 5";
       };
     };
   };
