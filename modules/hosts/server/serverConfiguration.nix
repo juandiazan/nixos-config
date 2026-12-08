@@ -35,7 +35,7 @@
 
       zramSwap.enable = true;
 
-      systemd.services.postgresql.serviceConfig.TimeoutSec = lib.mkForce "10min"; # for slow recoveries from crashes (like for the power going down)
+      systemd.services.postgresql.serviceConfig.TimeoutSec = lib.mkForce 600; # for slow recoveries from crashes (like for the power going down)
 
       environment.systemPackages = [
         pkgs.kitty.terminfo
