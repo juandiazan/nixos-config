@@ -9,14 +9,14 @@ option=$(printf " nixos-config\n hyprland\nwaybar\nrofi\n󰄛 kitty\n z
 
 case "$option" in
 " nixos-config") target="$repo" ;;
-" hyprland") target="$repo/modules/hyprland" ;;
-"waybar") target="$repo/modules/waybar" ;;
-"rofi") target="$repo/modules/rofi.nix" ;;
-"󰄛 kitty") target="$repo/modules/kitty.nix" ;;
-" zsh") target="$repo/modules/shell" ;;
-" starship") target="$repo/modules/starship.nix" ;;
-" swaync") target="$HOME/.config/swaync" ;;
-"󰇚 fastfetch") target="$HOME/.config/fastfetch/config.jsonc" ;;
+" hyprland") target="$repo/modules/features/de/hyprland" ;;
+"waybar") target="$repo/modules/features/de/waybar" ;;
+"rofi") target="$repo/modules/features/de/rofi.nix" ;;
+"󰄛 kitty") target="$repo/modules/features/programs/kitty.nix" ;;
+" zsh") target="$repo/modules/features/shell/zsh.nix" ;;
+" starship") target="$repo/modules/features/shell/starship.nix" ;;
+" swaync") target="$repo/modules/features/de/swaync" ;;
+"󰇚 fastfetch") target="$repo/modules/features/programs/fastfetch" ;;
 *) exit 0 ;;
 esac
 
