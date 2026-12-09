@@ -10,7 +10,7 @@ local browser = "zen-beta"
 local scriptsPath = os.getenv("HOME") .. "/nixos-config/scripts/"
 
 --- MENUS
-local mainMenu = "pkill rofi || bash" .. scriptsPath .. "menus/main-menu.sh"
+local mainMenu = "pkill rofi || bash " .. scriptsPath .. "menus/main-menu.sh"
 local appMenu = "pkill rofi || bash " .. scriptsPath .. "rofi/launcher.sh"
 local configsMenu = "pkill rofi || bash " .. scriptsPath .. "menus/config-menu.sh"
 local shutdownMenu = "pkill rofi || bash " .. scriptsPath .. "menus/shutdown-menu.sh"
