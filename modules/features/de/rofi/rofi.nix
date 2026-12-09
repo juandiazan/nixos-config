@@ -214,5 +214,7 @@ in {
         };
       };
     };
+
+    xdg.configFile."rofi/themes/main-menu.rasi".source = ./main-menu-theme.rasi;
   };
 }

@@ -1,0 +1,140 @@
+/*
+ * Main menu: one row of square tiles.
+ * Colours are copied from theme/theme.nix (plain rasi can't read Nix).
+ *
+ * Tile size maths: 5 columns × 170px + 4 gaps × 15px = 910px listview,
+ * + 2 × 25px mainbox padding = 960px window. Change all three together.
+ * Height: 4 border + 64 padding + 72 icon + 12 spacing + ~18 text ≈ 170px.
+ * Width: "Restart services" at 11pt is ~142px, tile text area is 146px.
+ */
+
+* {
+    font:            "GoMono Nerd Font 12";
+
+    background:      #0F1015D9;   /* ink0, ~85% */
+    surface:         #15171FCC;   /* ink1 */
+    surface-hi:      #1B1E28FF;   /* ink2 */
+    border-col:      #252A36FF;   /* ink3 */
+    muted:           #6E768CFF;   /* ink5 */
+    foreground:      #FCF1DFFF;   /* white */
+    accent:          #3CC6BEFF;   /* teal */
+    accent-dim:      #247772FF;   /* darkTeal */
+    urgent:          #CA1727FF;   /* red */
+
+    background-color: transparent;
+    text-color:       @foreground;
+}
+
+window {
+    transparency:     "real";
+    location:         center;
+    anchor:           center;
+    fullscreen:       false;
+    width:            960px;
+
+    border:           2px solid;
+    border-color:     @border-col;
+    border-radius:    0px;
+    background-color: @background;
+    cursor:           "default";
+}
+
+mainbox {
+    padding:     25px;
+    spacing:     20px;
+    orientation: vertical;
+    children:    [ inputbar, listview ];
+}
+
+/* ---------- search bar ---------- */
+
+inputbar {
+    padding:          12px 15px;
+    spacing:          12px;
+    border-radius:    0px;
+    background-color: @surface;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    padding:          2px 10px;
+    background-color: @accent;
+    text-color:       @background;
+}
+
+entry {
+    padding:           2px 0px;
+    cursor:            text;
+    placeholder:       "Type to filter...";
+    placeholder-color: @muted;
+}
+
+/* ---------- tile grid ---------- */
+
+listview {
+    columns:       5;
+    lines:         1;
+    layout:        vertical;
+    fixed-columns: true;
+    fixed-height:  true;
+    dynamic:       false;
+    cycle:         true;
+    scrollbar:     false;
+    spacing:       15px;
+    cursor:        "default";
+}
+
+element {
+    orientation:      vertical;
+    padding:          32px 10px 32px 10px;   /* tweak vertical padding to keep tiles square */
+    spacing:          12px;
+    border:           2px solid;
+    border-color:     @border-col;
+    border-radius:    0px;
+    background-color: @surface;
+    cursor:           pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: @surface;
+    text-color:       @foreground;
+}
+
+element selected.normal {
+    background-color: @surface-hi;
+    border-color:     @accent;
+    text-color:       @accent;
+}
+
+element normal.urgent,
+element alternate.urgent,
+element selected.urgent {
+    border-color: @urgent;
+    text-color:   @urgent;
+}
+
+element normal.active,
+element alternate.active {
+    border-color: @accent-dim;
+}
+
+element selected.active {
+    background-color: @surface-hi;
+    border-color:     @accent;
+    text-color:       @accent;
+}
+
+element-icon {
+    size:             72px;
+    horizontal-align: 0.5;
+    cursor:           inherit;
+}
+
+element-text {
+    font:             "GoMono Nerd Font 11";
+    horizontal-align: 0.5;
+    vertical-align:   0.5;
+    text-color:       inherit;
+    cursor:           inherit;
+}

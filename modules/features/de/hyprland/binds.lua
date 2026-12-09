@@ -10,6 +10,7 @@ local browser = "zen-beta"
 local scriptsPath = os.getenv("HOME") .. "/nixos-config/scripts/"
 
 --- MENUS
+local mainMenu = "pkill rofi || bash" .. scriptsPath .. "menus/main-menu.sh"
 local appMenu = "pkill rofi || bash " .. scriptsPath .. "rofi/launcher.sh"
 local configsMenu = "pkill rofi || bash " .. scriptsPath .. "menus/config-menu.sh"
 local shutdownMenu = "pkill rofi || bash " .. scriptsPath .. "menus/shutdown-menu.sh"
@@ -37,6 +38,7 @@ hl.bind(mainMod .. " + K", hl.dsp.exec_cmd(terminal .. " kew"))
 hl.bind(mainMod .. " + ALT + K", hl.dsp.exec_cmd("pkill waybar || waybar &"))
 
 --- MENUS
+hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.exec_cmd(mainMenu))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(appMenu))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd(configsMenu))
 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd(shutdownMenu))
