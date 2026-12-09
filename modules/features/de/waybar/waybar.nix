@@ -105,7 +105,7 @@ in {
         "custom/distro" = {
           format = " ";
           tooltip = false;
-          on-click = "~/nixos-config/scripts/rofi/launcher.sh";
+          on-click = "bash ~/nixos-config/scripts/menus/main-menu.sh";
         };
 
         clock = {
