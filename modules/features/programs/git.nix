@@ -8,8 +8,9 @@
           email = "juanignaciodiazpuig998@gmail.com";
         };
         init.defaultBranch = "main";
-        credential.helper = "store";
+        credential.helper = ["cache --timeout 21600"];
       };
     };
+    programs.git-credential-oauth.enable = true;
   };
 }
