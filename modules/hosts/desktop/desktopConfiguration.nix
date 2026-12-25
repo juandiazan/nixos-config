@@ -1,4 +1,4 @@
-{
+{self, ...}: {
   flake.modules = {
     nixos.desktopConfiguration = {pkgs, ...}: {
       imports = [./_hardware-configuration.nix];
@@ -53,6 +53,7 @@
           position = "1920x0";
           scale = "1";
           workspaces = [6 7 8 9 10];
+          wallpaper = self.assets + "/bgs/field.jpg";
         };
       };
     };
